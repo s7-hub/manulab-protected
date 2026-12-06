@@ -76,36 +76,4 @@ sichern.
 ## Wie dieser Build entstanden ist
 
 Gebaut mit **goprotect** (Wrapper um
-[garble](https://github.com/burrowers/garble) v0.18.0, Go 1.27.4):
-
-```sh
-goprotect build -src ./cmd/manulab -out ./manulab -verify
-# intern:  garble -seed=random -literals build -ldflags="-s -w" -trimpath -o manulab .
-#          strip --strip-all manulab
-```
-
-- **`-literals`** verschlüsselt String-/Zahlenliterale im eigenen Code.
-- **`-seed=random`** → jeder Build hat andere Symbolnamen (verhindert Diffing
-  zwischen Releases).
-- **`-trimpath` + `-ldflags="-s -w"` + `strip`** entfernen absolute Pfade,
-  DWARF-Debuginfo und die Symboltabelle.
-
-Ergebnis laut Verify-Report (siehe `BUILD.txt`): Symboltabelle entfernt,
-`go version -m` → `unknown` (Modulpfad + Dependencies weg), **0** absolute
-Pfad-Leaks.
-
-### Grenzen — ehrlich
-
-Das ist **kein DRM** und hält keinen Reverser mit Zeit, Disassembler und
-Debugger dauerhaft auf; es verteuert nur die statische Analyse.
-
-- Go-Binaries tragen Laufzeit-Metadaten (pclntab, Typinfo für Reflection/GC),
-  die man nicht entfernen kann, ohne das Programm zu brechen — Tools wie
-  **GoReSym/redress** zielen genau darauf.
-- Die eingebettete Web-UI (`web/`, HTML/JS) wird von garble **nicht**
-  obfuskiert; Tab-/Engine-Namen bleiben deshalb als Strings im Binary.
-- String-Literale in package-level **`const`** bleiben im Klartext (garble
-  faltet sie vor der Transformation).
-
-Der Quellcode ist nicht öffentlich veröffentlicht — verteilt wird bewusst nur
-dieser gehärtete Binary-Build (genau der Zweck von goprotect).
+[garble](https://github.com/burrowers/garble) v0.18.0, Go 1.27.4).
