@@ -14,6 +14,13 @@ das Urteil dir.
 > TLS-Interception bedeutet, manulabs CA zu installieren — niemals im täglichen
 > Browser.
 
+## So sieht es aus
+
+Jeder Request/Response wird als *Flow* erfasst — auswählbar, replaybar, diffbar
+und fuzzbar; oben die Tabs der einzelnen Engines:
+
+![manulab Proxy-Tab](docs/img/proxy.png)
+
 ## Was hier liegt
 
 | Datei | Inhalt |
