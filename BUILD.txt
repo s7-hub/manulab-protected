@@ -1,0 +1,23 @@
+goprotect build report for manulab (this binary)
+generated: 2026-12-06T17:19:32Z
+garble:    mvdan.cc/garble v0.18.0
+go:        go version go1.27.4 linux/amd64
+build cmd: garble -seed=random -literals build -ldflags="-s -w" -trimpath -o manulab .
+           strip --strip-all manulab
+
+=== target: manulab ===
+  size:              42286400 bytes
+  file:              ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, stripped
+  symbol table:      present (1 entries via nm)
+  strings total:     799527
+  .go source refs:   143821
+  main./runtime. refs: 2561
+  absolute path leaks: 0
+  go version -m:
+    manulab: unknown
+
+Note: this is a quick residual-leakage check, not a full RE assessment.
+Non-zero main./runtime. and .go counts are expected even after garble:
+Go's runtime metadata (pclntab, type info for reflection/GC) cannot be
+fully stripped without breaking the binary. Tools such as GoReSym/redress
+specifically target that residual metadata. See README.md.
